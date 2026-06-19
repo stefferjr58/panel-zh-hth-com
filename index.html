@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>hth · 稳定访问与内容说明</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+    body {
+      background: #f4f9f9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 2rem 1.2rem;
+    }
+    .container {
+      max-width: 1000px;
+      width: 100%;
+    }
+    /* 开场短句 — 干净利落 */
+    .hero-tagline {
+      font-size: 1.1rem;
+      letter-spacing: 0.02em;
+      color: #1a6d6e;
+      margin-bottom: 0.25rem;
+      font-weight: 400;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .hero-tagline::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background: #2ba9aa;
+      border-radius: 2px;
+    }
+    h1 {
+      font-size: 2.4rem;
+      font-weight: 500;
+      line-height: 1.25;
+      color: #0e3b3c;
+      margin-bottom: 0.75rem;
+    }
+    .accent {
+      color: #2a9d8f;
+    }
+    .sub {
+      font-size: 1.1rem;
+      color: #2b5f5f;
+      max-width: 680px;
+      margin-bottom: 2.5rem;
+      line-height: 1.6;
+    }
+
+    /* 承接段落：网格卡片式 */
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin: 2.2rem 0 3rem;
+    }
+    .card {
+      background: #ffffff;
+      padding: 1.6rem 1.3rem;
+      border-radius: 20px;
+      box-shadow: 0 4px 12px rgba(42, 157, 143, 0.06);
+      border: 1px solid #e0f0ef;
+      transition: all 0.15s ease;
+    }
+    .card:hover {
+      border-color: #88cbc9;
+      box-shadow: 0 8px 16px rgba(42, 157, 143, 0.10);
+    }
+    .card-icon {
+      display: inline-flex;
+      width: 32px;
+      height: 32px;
+      background: #d8f0ef;
+      border-radius: 12px;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.8rem;
+      font-size: 1.2rem;
+    }
+    .card h3 {
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: #1a5c5c;
+      margin-bottom: 0.5rem;
+    }
+    .card p {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: #3d6b6b;
+    }
+
+    /* 温和的说明段落 — 故事感 */
+    .story-block {
+      background: #ffffffdd;
+      backdrop-filter: blur(2px);
+      padding: 2rem 2rem 1.8rem;
+      border-radius: 28px;
+      margin: 1.8rem 0 2.5rem;
+      border: 1px solid #cde3e2;
+      box-shadow: 0 6px 14px rgba(30, 90, 85, 0.04);
+    }
+    .story-block p {
+      margin-bottom: 1.2rem;
+      line-height: 1.7;
+      color: #1d4f4f;
+    }
+    .story-block p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 链接样式 — 自然融入 */
+    a {
+      color: #1f8a7a;
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1px dotted #9acbc4;
+      padding-bottom: 1px;
+      transition: border 0.2s;
+    }
+    a:hover {
+      border-bottom: 1px solid #16665b;
+    }
+
+    /* faq 摘要 — 简洁 */
+    .faq-summary {
+      margin: 2.8rem 0 1.2rem;
+      padding: 0 0.4rem;
+    }
+    .faq-item {
+      border-bottom: 1px solid #d2e5e3;
+      padding: 0.9rem 0;
+    }
+    .faq-q {
+      font-weight: 500;
+      color: #144d4d;
+      margin-bottom: 0.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .faq-q::before {
+      content: '▹';
+      color: #2ba9aa;
+      font-size: 1.1rem;
+    }
+    .faq-a {
+      color: #3f6969;
+      margin-left: 1.4rem;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    /* 温和结尾 */
+    .gentle-footer {
+      margin-top: 3.5rem;
+      text-align: center;
+      color: #528282;
+      border-top: 1px solid #d0e2e0;
+      padding-top: 2rem;
+      font-size: 0.95rem;
+      letter-spacing: 0.3px;
+    }
+    .gentle-footer span {
+      background: #e1f1ef;
+      padding: 0.1rem 0.5rem;
+      border-radius: 20px;
+    }
+
+    /* 移动端友好 */
+    @media (max-width: 520px) {
+      h1 {
+        font-size: 1.9rem;
+      }
+      .sub {
+        font-size: 1rem;
+      }
+      .grid-cards {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      .story-block {
+        padding: 1.5rem;
+      }
+      body {
+        padding: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- 开场短句 -->
+  <div class="hero-tagline">界面 · 路径 · 叙述</div>
+  <h1>从一个稳定的<br><span class="accent">入口</span>开始</h1>
+  <p class="sub">访问一个页面之前，先理解它的结构。不是所有链接都通向同一个地方——但总有一个位置值得记住。</p>
+
+  <!-- 特点列表：网格卡片 -->
+  <div class="grid-cards">
+    <div class="card">
+      <div class="card-icon">⚓</div>
+      <h3>固定锚点</h3>
+      <p>无论是功能面板还是说明页，都有一个不易变动的坐标。将 <a href="https://panel-zh-hth.com">hth</a> 视作基准，能减少反复寻找的消耗。</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🧩</div>
+      <h3>模块化视图</h3>
+      <p>面板内的信息区域各自独立，排版清晰。核心功能与辅助说明被安排在合理位置，一目了然。</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔄</div>
+      <h3>一致的路径</h3>
+      <p>每一次直接使用统一链接，避免从不同渠道获取的地址产生混淆。域名本身即是最简的标识。</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📋</div>
+      <h3>说明明确</h3>
+      <p>页面内会附带必要的指引与注释，帮助新用户快速理解各部分作用，降低试错成本。</p>
+    </div>
+  </div>
+
+  <!-- 承接段落 + 自然链接 -->
+  <div class="story-block">
+    <p>一个面板的可用性，往往取决于它能否被稳定地定位。在频繁使用的场景下，用户不需要每次都重新确认网址——他们只需要一条可靠的路径。这个页面所指向的 <a href="https://panel-zh-hth.com">hth</a>，正是基于这种考虑而存在：保留一个最直接、最不易变动的访问点。</p>
+    <p>从结构上来说，面板首页展示了主要功能分组，右侧区域通常放置状态摘要或常用入口。这种布局的意图是让用户在打开页面的瞬间，就能判断下一步操作的位置。配合统一的视觉元素，减少认知负担。</p>
+    <p>如果你正在寻找一个稳定的起点，不妨将这一链接记录下来。它不会频繁变动，也不依赖临时生成的短链——只是一个干净、直接的地址。</p>
+  </div>
+
+  <!-- FAQ 摘要（温和知识型） -->
+  <div class="faq-summary">
+    <div class="faq-item">
+      <div class="faq-q">什么是面板首页的主要作用？</div>
+      <div class="faq-a">作为功能索引与状态总览，集中展示可操作模块。用户无需翻阅多个页面即可快速定位需要的功能。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">这个地址会经常变化吗？</div>
+      <div class="faq-a">不。坚持使用固定域名 <a href="https://panel-zh-hth.com">hth</a> 作为入口，避免因链接失效而中断访问。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">移动设备上显示是否正常？</div>
+      <div class="faq-a">页面已做响应式适配，在手机与平板浏览器中等比例缩放，依然保持卡片布局与可读性。</div>
+    </div>
+  </div>
+
+  <!-- 温和结尾 -->
+  <div class="gentle-footer">
+    <span>记录一个地址，不是因为它特别，而是因为它恒定。</span><br>
+    <small style="display: block; margin-top: 0.8rem; color: #6d9594;">— 保持简洁，保持稳定 —</small>
+  </div>
+</div>
+</body>
+</html>

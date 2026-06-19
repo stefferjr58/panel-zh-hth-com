@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://stefferjr58.github.io/panel-zh-hth-com/sitemap.xml
